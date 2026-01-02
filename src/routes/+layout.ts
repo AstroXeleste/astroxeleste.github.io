@@ -4,10 +4,10 @@ export const load: LayoutLoad = () => {
     return {
         // Music Data (Shared across Home & Blog)
         currentTrack: {
-            audioSrc: "/ana-ng.mp3",
-            albumCover: "/lincoln-cover.jpg",
-            artist: "They Might be Giants",
-            trackTitle: "Ana Ng"
+            audioSrc: "/godzilla-rises.mp3",
+            albumCover: "/eels-cover.jpg",
+            artist: "Being Dead",
+            trackTitle: "Godzilla Rises"
         },
 
         // Profile Data
