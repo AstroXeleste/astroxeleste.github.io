@@ -67,7 +67,6 @@
         position: relative;
         width: 420px;
         height: 420px;
-        /* CRITICAL: Prevents the container from squishing the circle */
         flex-shrink: 0; 
         display: flex;
         justify-content: center;
@@ -75,6 +74,7 @@
         cursor: pointer;
         transform: rotate(-3deg);
         transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 10;
     }
 
     .is-playing .visual-stack {
@@ -87,6 +87,8 @@
         inset: 0;
         z-index: 20;
         transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        /* FIX: Prevents the sleeve cardboard from blocking the volume slider clicks */
+        pointer-events: none; 
     }
 
     .sleeve-cardboard {
@@ -119,7 +121,6 @@
         position: absolute;
         inset: 0;
         background: radial-gradient(circle, transparent 42%, rgba(255,255,255,0.04) 50%, transparent 60%);
-        pointer-events: none;
     }
 
     .sleeve-under {
@@ -134,12 +135,13 @@
         width: 390px;
         height: 390px;
         z-index: 10;
-        /* Start position: Peeking out the right */
         transform: translateX(50px); 
         transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         display: flex;
         justify-content: center;
         align-items: center;
+        /* Re-enable pointer events so clicking the disc still toggles play */
+        pointer-events: auto;
     }
 
     .disc-active {
@@ -150,7 +152,6 @@
     .vinyl {
         width: 100%;
         height: 100%;
-        /* FIXED: Forces the element to remain a perfect circle */
         aspect-ratio: 1 / 1; 
         background: #050505;
         border-radius: 50%;
@@ -207,7 +208,7 @@
         transform: translate(-50%, -50%);
     }
 
-    /* 4. MINI MODE (TRANSITIONED STATE) */
+    /* 4. MINI MODE */
     .mini {
         flex-direction: row-reverse;
         gap: 1.2rem;
@@ -233,11 +234,11 @@
 
     .mini .track-title { font-size: 1.1rem; letter-spacing: 0; }
     .mini .artist-name { font-size: 0.65rem; }
+    .mini .text-group { text-align: left; width: auto; }
 
     /* 5. TEXT STYLING */
-    /* 5. TEXT STYLING */
     .text-group { 
-        text-align: center; /* Changed from left to center */
+        text-align: center; /* Centered for Large Hero */
         width: 100%; 
     }
     
@@ -256,19 +257,21 @@
         font-family: monospace; 
         text-transform: uppercase; 
         margin: 0.5rem 0 0 0; 
-        display: block; /* Ensures it takes up the full width for centering */
     }
 
-    /* MINI OVERRIDE FOR TEXT */
-    .mini .text-group {
-        text-align: left; /* Keeps text aligned with the disc in the corner */
-        width: auto;
+    .play-hint {
+        position: absolute;
+        z-index: 40;
+        background: rgba(0,0,0,0.4);
+        padding: 20px;
+        border-radius: 50%;
+        backdrop-filter: blur(4px);
     }
 
     .play-icon {
         width: 0; height: 0;
         border-style: solid;
         border-width: 15px 0 15px 25px;
-        border-color: transparent transparent transparent rgba(255,255,255,0.5);
+        border-color: transparent transparent transparent rgba(255,255,255,0.7);
     }
 </style>
